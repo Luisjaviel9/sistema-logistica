@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Sistema de Despachos</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            margin: 40px;
+            background: #f5f5f5;
+        }
+
+        h1 {
+            color: #1e3a8a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        .boton {
+
+            background: #16a34a;
+            color: white;
+
+            padding: 10px 15px;
+
+            text-decoration: none;
+
+            border-radius: 5px;
+
+            margin-right: 10px;
+
+            display: inline-block;
+
+        }
+
+        .boton:hover {
+            background: #15803d;
+        }
+
+        .mensaje {
+
+            background: #dcfce7;
+            color: #166534;
+
+            padding: 15px;
+
+            margin-bottom: 20px;
+
+            border-radius: 8px;
+
+            border: 1px solid #86efac;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="mensaje">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+    <h1>🚚 Sistema de Despachos</h1>
+
+    <br>
+
+    <a
+        href="/clientes/importar/"
+        class="boton"
+    >
+        📋 Importar Base Clientes
+    </a>
+
+    <a
+    href="/clientes/actualizar-coordenadas/"
+    class="boton"
+>
+    📍 Actualizar Coordenadas
+</a>
+
+    <a
+        href="/importaciones/subir/"
+        class="boton"
+    >
+        📂 Subir Excel Diario
+    </a>
+
+    <a
+        href="/generar-despachos/"
+        class="boton"
+    >
+        🚚 Generar Despachos
+    </a>
+
+    <a
+        href="/camiones/"
+        class="boton"
+    >
+        🚛 Administrar Camiones
+    </a>
+
+    <a
+        href="/despachos/imprimir-todas/"
+        class="boton"
+    >
+        🖨️ Imprimir Todas las Rutas
+    </a>
+
+    <br><br>
+
+    <h2>Rutas del día</h2>
+
+    <table>
+
+        <tr>
+
+            <th>Ruta</th>
+            <th>Ficha</th>
+            <th>Total Libras</th>
+            <th>Acciones</th>
+
+        </tr>
+
+        {% for despacho in despachos %}
+
+        <tr>
+
+            <td>
+                {{ despacho.ruta }}
+            </td>
+
+            <td>
+                {% if despacho.camion %}
+                    {{ despacho.camion.ficha }}
+                {% else %}
+                    Sin asignar
+                {% endif %}
+            </td>
+
+            <td>
+                {{ despacho.total_libras }}
+            </td>
+
+            <td>
+
+                <a
+                    href="/despachos/{{ despacho.id }}/imprimir/"
+                    class="boton"
+                >
+                    Imprimir
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+
+            <td colspan="4">
+
+                No hay despachos generados.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</body>
+
+</html>

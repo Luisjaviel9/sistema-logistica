@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        {{ titulo }}
+
+    </title>
+
+</head>
+
+<body>
+
+<h1>
+
+    {{ titulo }}
+
+</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+
+        Guardar
+
+    </button>
+
+</form>
+
+<br>
+
+<a href="/camiones/">
+
+    ← Volver a Camiones
+
+</a>
+
+</body>
+
+</html>

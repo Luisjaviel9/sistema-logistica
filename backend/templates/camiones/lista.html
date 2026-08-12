@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>
+
+        Camiones
+
+    </title>
+
+</head>
+
+<body>
+
+<h1>
+
+    🚛 Camiones
+
+</h1>
+
+<a href="/">
+
+    ← Inicio
+
+</a>
+
+|
+
+<a href="/camiones/nuevo/">
+
+    ➕ Nuevo Camión
+
+</a>
+
+<br><br>
+
+<form method="get">
+
+    <input
+        type="text"
+        name="buscar"
+        placeholder="Buscar ficha o placa..."
+        value="{{ busqueda }}"
+    >
+
+    <button>
+
+        Buscar
+
+    </button>
+
+</form>
+
+<br>
+
+<table border="1">
+
+<tr>
+
+    <th>Ficha</th>
+    <th>Placa</th>
+    <th>Capacidad</th>
+    <th>Operativa</th>
+    <th>Uso Mínimo</th>
+    <th>Disponible</th>
+    <th>Activo</th>
+    <th>Acciones</th>
+
+</tr>
+
+{% for camion in camiones %}
+
+<tr>
+
+    <td>
+
+        {{ camion.ficha }}
+
+    </td>
+
+    <td>
+
+        {{ camion.placa }}
+
+    </td>
+
+    <td>
+
+        {{ camion.capacidad_libras }}
+
+    </td>
+
+    <td>
+
+        {{ camion.capacidad_operativa }}
+
+    </td>
+
+    <td>
+
+        50%
+
+    </td>
+
+    <td>
+
+        {{ camion.disponible|yesno:"Sí,No" }}
+
+    </td>
+
+    <td>
+
+        {{ camion.activo|yesno:"Sí,No" }}
+
+    </td>
+
+    <td>
+
+        <a
+            href="/camiones/{{ camion.id }}/editar/"
+        >
+
+            ✏️ Editar
+
+        </a>
+
+        |
+
+        <a
+            href="/camiones/{{ camion.id }}/eliminar/"
+            onclick="
+                return confirm(
+                    '¿Eliminar camión?'
+                )
+            "
+        >
+
+            🗑️ Eliminar
+
+        </a>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>

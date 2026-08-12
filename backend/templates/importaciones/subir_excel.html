@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Subir Excel</title>
+</head>
+
+<body>
+
+<h1>📂 Subir archivo Excel</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Importar
+    </button>
+
+</form>
+
+<br>
+
+<a href="/">
+    Volver al inicio
+</a>
+
+</body>
+
+</html>

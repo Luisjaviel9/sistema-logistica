@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Imprimir Todas las Rutas</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #dddddd;
+        }
+
+        .total {
+
+            text-align: right;
+
+            font-size: 20px;
+
+            font-weight: bold;
+
+            margin-bottom: 30px;
+
+        }
+
+        .total-general {
+
+            border: 2px solid black;
+
+            padding: 20px;
+
+            margin-top: 30px;
+
+            font-size: 18px;
+
+        }
+
+        .salto {
+            page-break-after: always;
+        }
+
+        @media print {
+
+            .salto:last-child {
+                page-break-after: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% for despacho in despachos %}
+
+<h1>
+
+    RUTA {{ despacho.ruta }}
+
+</h1>
+
+<table>
+
+    <tr>
+
+        <th>Orden</th>
+        <th>Pedido</th>
+        <th>Cliente</th>
+        <th>Vendedor</th>
+        <th>Camión</th>
+        <th>Libras</th>
+
+    </tr>
+
+    {% for pedido in despacho.pedidos_ordenados %}
+
+    <tr>
+
+        <td>
+            {{ pedido.orden_mostrar }}
+        </td>
+
+        <td>
+            {{ pedido.numero_pedido }}
+        </td>
+
+        <td>
+            {{ pedido.cliente.nombre }}
+        </td>
+
+        <td>
+            {{ pedido.cliente.vendedor }}
+        </td>
+
+        <td>
+    {{ despacho.camion.ficha|default:"Sin asignar" }}
+    </td>
+
+        <td>
+            {{ pedido.libras_programadas }}
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<div class="total">
+
+    TOTAL LIBRAS: {{ despacho.total_libras }}
+
+</div>
+
+<div class="salto"></div>
+
+{% endfor %}
+
+
+<hr>
+
+<div class="total-general">
+
+    <h2>
+        TOTAL GENERAL DEL DÍA
+    </h2>
+
+    <p>
+        <strong>Total de rutas:</strong>
+        {{ despachos|length }}
+    </p>
+
+    <p>
+        <strong>Total de pedidos:</strong>
+        {{ total_pedidos }}
+    </p>
+
+    <p>
+        <strong>Total de libras:</strong>
+        {{ total_libras }}
+    </p>
+
+</div>
+
+
+<script>
+
+window.onload = function () {
+
+    window.print();
+
+}
+
+</script>
+
+</body>
+
+</html>
